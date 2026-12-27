@@ -1,28 +1,31 @@
-# Epidemic Simulator (SIR)
+# Epidemic Lab
 
-An interactive web app for the **Susceptible–Infected–Recovered (SIR)** compartmental model,
-built with React, TypeScript, Vite, and Recharts.
+An interactive web app for exploring **real pathogen genomic data** and modeling epidemic dynamics.
+Built with React, TypeScript, Vite, Leaflet, and Recharts.
 
-## Features
+## Outbreak Explorer
 
-- Adjustable population, initial infected, transmission rate (β), recovery rate (γ), and duration
-- Disease presets (seasonal flu, COVID-19, measles) as illustrative starting points
+Pick a virus and explore its public [Nextstrain](https://nextstrain.org) build:
+
+- **Phylogenetic tree** drawn on a time axis, colored by clade, region, country, or host
+- **Occurrence map** with markers sized by number of sequences per country/region/division
+- **Linked views**: click a map marker to highlight its sequences on the tree, or click a branch
+  to select a clade and see where it circulates
+- **Time slider** to replay the spread of the pathogen up to any sampling date
+- Clade details: sampling window and number of mutations on its stem branch
+
+Available builds: Zika, Ebola, Measles, Dengue, Mpox (clade IIb), and seasonal Influenza A/H3N2.
+Data is fetched at runtime from `data.nextstrain.org` and parsed in the browser (no backend needed).
+
+## SIR Simulator
+
+Compartmental Susceptible–Infected–Recovered model with:
+
+- Adjustable population, initial infected, transmission (β), recovery (γ), and duration
+- Illustrative disease presets (seasonal flu, COVID-19, measles)
 - Baseline comparison: pin a run and overlay it on new runs, with per-metric deltas
-- Live calculation of R₀, peak infections, and attack rate
-- Time-series chart with the epidemic peak highlighted
-- CSV export of simulation results
-- 4th-order Runge–Kutta numerical integration, covered by automated tests
-
-## Getting Started
-
-```bash
-npm install
-npm run dev      # start the development server
-npm test         # run the model tests
-npm run build    # production build (output in dist/)
-```
-
-## The Model
+- R₀, peak infections, attack rate, and CSV export
+- 4th-order Runge–Kutta integration, covered by automated tests
 
 ```
 dS/dt = -β·S·I/N
@@ -31,19 +34,40 @@ dR/dt =  γ·I
 R₀ = β/γ
 ```
 
-Where `S`, `I`, and `R` are the susceptible, infected, and recovered counts, and `N` is the total
-population. An epidemic occurs when R₀ > 1.
+## Getting Started
+
+```bash
+npm install
+npm run dev      # start the development server
+npm test         # run the unit tests
+npm run build    # production build (output in dist/)
+```
+
+## Project Structure
+
+```
+src/
+  nextstrain/    Dataset types, parser, tree helpers, and data-fetching hook
+  explorer/      Outbreak Explorer (map, tree, linked selection)
+  components/    SIR simulator UI components
+  sir.ts         SIR model and numerical integration
+```
+
+## Data Sources and Credits
+
+- Genomic data and phylogenies: [Nextstrain](https://nextstrain.org) public builds. See each build
+  for data provenance, authors, and license terms.
+- Map tiles: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 
 ## Roadmap
 
-- Multi-scenario comparison (beyond a single baseline)
 - SEIR model and interventions (vaccination, social distancing)
-- Spatial grid simulation
+- Fit the simulator to observed case counts
+- Frequency-over-time charts per clade
+- Tree zoom, tip search, and mutation viewer
 - Deployment to GitHub Pages
 
 ## License
 
 MIT
-
-
 

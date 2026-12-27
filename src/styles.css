@@ -49,3 +49,10 @@ details summary { cursor: pointer; font-weight: 600; }
   .cards { grid-template-columns: 1fr; }
 }
 
+
+.tabs { display: flex; gap: 8px; margin-top: 16px; border-bottom: 1px solid var(--border); }
+.tab { flex: none; border: none; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 10px 16px; color: var(--muted); }
+.tab.active { color: #e2e8f0; border-bottom-color: var(--accent); }
+.tab:hover:not(:disabled) { background: none; color: #e2e8f0; }
+main { padding-top: 16px; }
+.intro { margin: 0 0 16px; }
