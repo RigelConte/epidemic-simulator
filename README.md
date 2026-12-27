@@ -6,6 +6,8 @@ built with React, TypeScript, Vite, and Recharts.
 ## Features
 
 - Adjustable population, initial infected, transmission rate (β), recovery rate (γ), and duration
+- Disease presets (seasonal flu, COVID-19, measles) as illustrative starting points
+- Baseline comparison: pin a run and overlay it on new runs, with per-metric deltas
 - Live calculation of R₀, peak infections, and attack rate
 - Time-series chart with the epidemic peak highlighted
 - CSV export of simulation results
@@ -34,7 +36,7 @@ population. An epidemic occurs when R₀ > 1.
 
 ## Roadmap
 
-- Side-by-side scenario comparison
+- Multi-scenario comparison (beyond a single baseline)
 - SEIR model and interventions (vaccination, social distancing)
 - Spatial grid simulation
 - Deployment to GitHub Pages
@@ -42,4 +44,6 @@ population. An epidemic occurs when R₀ > 1.
 ## License
 
 MIT
+
+
 
