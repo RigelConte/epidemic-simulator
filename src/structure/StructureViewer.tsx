@@ -7,15 +7,16 @@ const INSIDE_COLOR = "#f43f5e";
 const MAX_LABELS = 40;
 
 const fileCache = new Map<string, Promise<string>>();
-function loadPdb(id: string): Promise<string> {
-  let p = fileCache.get(id);
+function loadPdb(id: string, assembly: boolean): Promise<string> {
+  const key = `${id}:${assembly}`;
+  let p = fileCache.get(key);
   if (!p) {
-    p = fetch(pdbFileUrl(id)).then((r) => {
+    p = fetch(pdbFileUrl(id, assembly)).then((r) => {
       if (!r.ok) throw new Error(`PDB download failed (${r.status})`);
       return r.text();
     });
-    p.catch(() => fileCache.delete(id));
-    fileCache.set(id, p);
+    p.catch(() => fileCache.delete(key));
+    fileCache.set(key, p);
   }
   return p;
 }
@@ -62,7 +63,7 @@ export default function StructureViewer({ virusId, structure, pathMuts, insideMu
 
     (async () => {
       try {
-        const [lib, pdb] = await Promise.all([import("3dmol"), loadPdb(structure.pdbId)]);
+        const [lib, pdb] = await Promise.all([import("3dmol"), loadPdb(structure.pdbId, !!structure.assembly)]);
         if (cancelled || !host.current) return;
 
         if (!viewer.current) {
@@ -71,7 +72,7 @@ export default function StructureViewer({ virusId, structure, pathMuts, insideMu
         const v = viewer.current;
         const newStructure = loadedFor.current !== virusId;
         v.clear();
-        v.addModel(pdb, "pdb");
+        v.addModel(pdb, "pdb", { multimodel: true, onemol: true });
 
         for (const p of structure.proteins) {
           v.setStyle({ chain: p.chains }, { cartoon: { color: p.color, opacity: 0.85 } });
@@ -105,7 +106,9 @@ export default function StructureViewer({ virusId, structure, pathMuts, insideMu
         }
 
         if (newStructure) {
+          v.resize();
           v.zoomTo();
+          v.zoom(0.85);
           loadedFor.current = virusId;
         }
         v.render();
@@ -148,7 +151,9 @@ export default function StructureViewer({ virusId, structure, pathMuts, insideMu
       <div className="structure-controls">
         <button
           onClick={() => {
+            viewer.current?.resize();
             viewer.current?.zoomTo();
+            viewer.current?.zoom(0.85);
             viewer.current?.render();
           }}
         >Reset view</button>
@@ -159,5 +164,10 @@ export default function StructureViewer({ virusId, structure, pathMuts, insideMu
     </div>
   );
 }
+
+
+
+
+
 
 

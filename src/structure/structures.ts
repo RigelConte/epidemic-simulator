@@ -15,6 +15,8 @@ export interface StructureProtein {
 
 export interface VirusStructure {
   pdbId: string;
+  /** Load biological assembly 1 (e.g. the full trimer) instead of the asymmetric unit. */
+  assembly?: boolean;
   title: string;
   /** What the structure shows and how well it represents the build. */
   note: string;
@@ -32,8 +34,9 @@ export const STRUCTURES: Record<string, VirusStructure> = {
   },
   ebola: {
     pdbId: "5JQ3",
+    assembly: true,
     title: "Ebola glycoprotein GP",
-    note: "Surface glycoprotein GP1 (chain A) and GP2 (chain B).",
+    note: "Surface glycoprotein trimer: three GP1/GP2 units (GP1 chain A, GP2 chain B).",
     proteins: [
       { gene: "GP", label: "Glycoprotein GP1/GP2", chains: ["A", "B"], range: [32, 631], color: "#4ade80" },
     ],
@@ -67,6 +70,10 @@ export const STRUCTURES: Record<string, VirusStructure> = {
   },
 };
 
-export const pdbFileUrl = (id: string) => `https://files.rcsb.org/download/${id}.pdb`;
+export const pdbFileUrl = (id: string, assembly = false) =>
+  `https://files.rcsb.org/download/${id}.${assembly ? "pdb1" : "pdb"}`;
 export const pdbPageUrl = (id: string) => `https://www.rcsb.org/structure/${id}`;
+
+
+
 
