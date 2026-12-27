@@ -1,9 +1,9 @@
 export interface SirParams {
   population: number;
   initialInfected: number;
-  /** Taxa de contato efetivo (beta) por dia */
+  /** Effective contact rate (beta) per day */
   beta: number;
-  /** Taxa de recuperação (gamma) por dia */
+  /** Recovery rate (gamma) per day */
   gamma: number;
   days: number;
 }
@@ -31,7 +31,7 @@ function derivatives([S, I]: State, N: number, beta: number, gamma: number): Sta
   return [-infections, infections - recoveries, recoveries];
 }
 
-/** Integra o modelo SIR com Runge-Kutta de 4ª ordem (passo = 1/steps dia). */
+/** Integrates the SIR model with 4th-order Runge-Kutta (step = 1/stepsPerDay day). */
 export function simulateSir(p: SirParams, stepsPerDay = 10): SirPoint[] {
   const N = p.population;
   const h = 1 / stepsPerDay;
@@ -77,6 +77,9 @@ export function summarize(p: SirParams, data: SirPoint[]): SirSummary {
 
 export function toCsv(data: SirPoint[]): string {
   const rows = data.map((d) => [d.day, d.S, d.I, d.R].map((v) => v.toFixed(2)).join(","));
-  return ["dia,suscetiveis,infectados,recuperados", ...rows].join("\n");
+  return ["day,susceptible,infected,recovered", ...rows].join("\n");
 }
+
+
+
 

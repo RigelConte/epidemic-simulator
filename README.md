@@ -1,26 +1,26 @@
-# Simulador Epidemiológico SIR
+# Epidemic Simulator (SIR)
 
-Aplicação web interativa do modelo compartimental **Suscetíveis–Infectados–Recuperados**,
-feita com React, TypeScript, Vite e Recharts.
+An interactive web app for the **Susceptible–Infected–Recovered (SIR)** compartmental model,
+built with React, TypeScript, Vite, and Recharts.
 
-## Recursos
+## Features
 
-- Controle de população, infectados iniciais, transmissão (β), recuperação (γ) e duração
-- Cálculo de R₀, pico de infectados e taxa de ataque
-- Gráfico temporal com marcação do pico
-- Exportação dos resultados em CSV
-- Integração numérica por Runge–Kutta de 4ª ordem, com testes automatizados
+- Adjustable population, initial infected, transmission rate (β), recovery rate (γ), and duration
+- Live calculation of R₀, peak infections, and attack rate
+- Time-series chart with the epidemic peak highlighted
+- CSV export of simulation results
+- 4th-order Runge–Kutta numerical integration, covered by automated tests
 
-## Executar
+## Getting Started
 
 ```bash
 npm install
-npm run dev      # servidor de desenvolvimento
-npm test         # testes do modelo
-npm run build    # build de produção (pasta dist)
+npm run dev      # start the development server
+npm test         # run the model tests
+npm run build    # production build (output in dist/)
 ```
 
-## Modelo
+## The Model
 
 ```
 dS/dt = -β·S·I/N
@@ -29,14 +29,17 @@ dR/dt =  γ·I
 R₀ = β/γ
 ```
 
+Where `S`, `I`, and `R` are the susceptible, infected, and recovered counts, and `N` is the total
+population. An epidemic occurs when R₀ > 1.
+
 ## Roadmap
 
-- Comparação de cenários lado a lado
-- Modelos SEIR e intervenções (vacinação, distanciamento)
-- Simulação espacial em grade
-- Deploy no GitHub Pages
+- Side-by-side scenario comparison
+- SEIR model and interventions (vaccination, social distancing)
+- Spatial grid simulation
+- Deployment to GitHub Pages
 
-## Licença
+## License
 
 MIT
 

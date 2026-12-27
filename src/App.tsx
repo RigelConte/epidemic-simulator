@@ -20,7 +20,7 @@ const DEFAULTS: SirParams = {
   days: 160,
 };
 
-const fmt = (n: number) => Math.round(n).toLocaleString("pt-BR");
+const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 
 interface SliderProps {
   label: string;
@@ -63,7 +63,7 @@ export default function App() {
     const url = URL.createObjectURL(new Blob([toCsv(data)], { type: "text/csv" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = "simulacao-sir.csv";
+    a.download = "sir-simulation.csv";
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -71,18 +71,18 @@ export default function App() {
   return (
     <main>
       <header>
-        <h1>Simulador Epidemiológico SIR</h1>
+        <h1>SIR Epidemic Simulator</h1>
         <p>
-          Modelo compartimental Suscetíveis–Infectados–Recuperados. Ajuste os parâmetros e veja a
-          epidemia evoluir.
+          Susceptible–Infected–Recovered compartmental model. Adjust the parameters and watch the
+          epidemic unfold.
         </p>
       </header>
 
       <section className="layout">
         <aside className="panel">
-          <h2>Parâmetros</h2>
+          <h2>Parameters</h2>
           <Slider
-            label="População"
+            label="Population"
             value={params.population}
             min={1000}
             max={1000000}
@@ -90,7 +90,7 @@ export default function App() {
             onChange={(v) => set("population", v)}
           />
           <Slider
-            label="Infectados iniciais"
+            label="Initial infected"
             value={params.initialInfected}
             min={1}
             max={1000}
@@ -98,25 +98,25 @@ export default function App() {
             onChange={(v) => set("initialInfected", v)}
           />
           <Slider
-            label="Transmissão (β)"
+            label="Transmission (β)"
             value={params.beta}
             min={0.05}
             max={1.5}
             step={0.01}
             onChange={(v) => set("beta", v)}
-            hint="Contatos efetivos por pessoa por dia."
+            hint="Effective contacts per person per day."
           />
           <Slider
-            label="Recuperação (γ)"
+            label="Recovery (γ)"
             value={params.gamma}
             min={0.02}
             max={1}
             step={0.01}
             onChange={(v) => set("gamma", v)}
-            hint="1/γ = duração média da infecção em dias."
+            hint="1/γ = average infectious period in days."
           />
           <Slider
-            label="Duração (dias)"
+            label="Duration (days)"
             value={params.days}
             min={30}
             max={730}
@@ -124,8 +124,8 @@ export default function App() {
             onChange={(v) => set("days", v)}
           />
           <div className="actions">
-            <button onClick={() => setParams(DEFAULTS)}>Restaurar</button>
-            <button onClick={exportCsv}>Exportar CSV</button>
+            <button onClick={() => setParams(DEFAULTS)}>Reset</button>
+            <button onClick={exportCsv}>Export CSV</button>
           </div>
         </aside>
 
@@ -134,17 +134,17 @@ export default function App() {
             <div className="card">
               <span>R₀</span>
               <strong className={summary.r0 > 1 ? "bad" : "good"}>{summary.r0.toFixed(2)}</strong>
-              <small>{summary.r0 > 1 ? "Epidemia se espalha" : "Epidemia se extingue"}</small>
+              <small>{summary.r0 > 1 ? "Epidemic spreads" : "Epidemic dies out"}</small>
             </div>
             <div className="card">
-              <span>Pico de infectados</span>
+              <span>Peak infections</span>
               <strong>{fmt(summary.peakInfected)}</strong>
-              <small>no dia {summary.peakDay}</small>
+              <small>on day {summary.peakDay}</small>
             </div>
             <div className="card">
-              <span>Total infectado</span>
+              <span>Total infected</span>
               <strong>{fmt(summary.totalInfected)}</strong>
-              <small>{(summary.attackRate * 100).toFixed(1)}% da população</small>
+              <small>{(summary.attackRate * 100).toFixed(1)}% of the population</small>
             </div>
           </div>
 
@@ -152,31 +152,31 @@ export default function App() {
             <ResponsiveContainer width="100%" height={400}>
               <LineChart data={data} margin={{ top: 10, right: 20, left: 10, bottom: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-                <XAxis dataKey="day" stroke="#94a3b8" label={{ value: "dias", position: "insideBottom", offset: -4, fill: "#94a3b8" }} />
+                <XAxis dataKey="day" stroke="#94a3b8" label={{ value: "days", position: "insideBottom", offset: -4, fill: "#94a3b8" }} />
                 <YAxis stroke="#94a3b8" tickFormatter={(v) => fmt(v as number)} />
                 <Tooltip
                   formatter={(v: number) => fmt(v)}
-                  labelFormatter={(d) => `Dia ${d}`}
+                  labelFormatter={(d) => `Day ${d}`}
                   contentStyle={{ background: "#0f172a", border: "1px solid #334155" }}
                 />
                 <Legend />
-                <ReferenceLine x={summary.peakDay} stroke="#f59e0b" strokeDasharray="4 4" label={{ value: "pico", fill: "#f59e0b" }} />
-                <Line type="monotone" dataKey="S" name="Suscetíveis" stroke="#38bdf8" dot={false} strokeWidth={2} />
-                <Line type="monotone" dataKey="I" name="Infectados" stroke="#f43f5e" dot={false} strokeWidth={2} />
-                <Line type="monotone" dataKey="R" name="Recuperados" stroke="#4ade80" dot={false} strokeWidth={2} />
+                <ReferenceLine x={summary.peakDay} stroke="#f59e0b" strokeDasharray="4 4" label={{ value: "peak", fill: "#f59e0b" }} />
+                <Line type="monotone" dataKey="S" name="Susceptible" stroke="#38bdf8" dot={false} strokeWidth={2} />
+                <Line type="monotone" dataKey="I" name="Infected" stroke="#f43f5e" dot={false} strokeWidth={2} />
+                <Line type="monotone" dataKey="R" name="Recovered" stroke="#4ade80" dot={false} strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
           </div>
 
           <details className="panel">
-            <summary>Como funciona o modelo?</summary>
+            <summary>How does the model work?</summary>
             <p>
               dS/dt = −β·S·I/N &nbsp; | &nbsp; dI/dt = β·S·I/N − γ·I &nbsp; | &nbsp; dR/dt = γ·I
             </p>
             <p>
-              O número básico de reprodução R₀ = β/γ indica quantas pessoas, em média, um infectado
-              contamina numa população totalmente suscetível. Se R₀ &gt; 1 ocorre epidemia. A
-              integração numérica usa Runge–Kutta de 4ª ordem.
+              The basic reproduction number R₀ = β/γ is the average number of people one infected
+              person infects in a fully susceptible population. If R₀ &gt; 1, an epidemic occurs.
+              The numerical integration uses 4th-order Runge–Kutta.
             </p>
           </details>
         </div>
