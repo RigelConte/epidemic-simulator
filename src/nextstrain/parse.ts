@@ -11,6 +11,20 @@ const COLOR_KEY_WHITELIST = [
   "host",
 ];
 
+/** Keeps only well-formed amino-acid substitutions (e.g. "V120I"); drops nucleotide entries. */
+function extractAaMutations(muts: Record<string, string[]> | undefined): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  if (!muts) return out;
+  for (const [gene, list] of Object.entries(muts)) {
+    if (gene === "nuc" || !Array.isArray(list)) continue;
+    const valid = list.filter((m) => AA_MUTATION.test(m));
+    if (valid.length) out[gene] = valid;
+  }
+  return out;
+}
+
+const AA_MUTATION = /^[A-Z*-]\d+[A-Z*-]$/;
+
 /** Converts a Nextstrain auspice JSON document into a flat, layout-ready tree. */
 export function parseDataset(raw: RawDataset): Dataset {
   const geo: Dataset["geo"] = {};
@@ -45,6 +59,7 @@ export function parseDataset(raw: RawDataset): Dataset {
       isTip: !r.children?.length,
       attrs,
       mutations: r.branch_attrs?.mutations?.nuc?.length ?? 0,
+      aa: extractAaMutations(r.branch_attrs?.mutations),
       tipCount: 0,
     };
     nodes.push(node);

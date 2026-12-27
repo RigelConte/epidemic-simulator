@@ -10,6 +10,7 @@ import {
 } from "../nextstrain/parse";
 import MapView, { type Place } from "./MapView";
 import TreeView from "./TreeView";
+import StructurePanel from "../structure/StructurePanel";
 import "./explorer.css";
 
 function pickDefaultColorKey(keys: string[]): string {
@@ -214,6 +215,8 @@ export default function Explorer() {
               <p className="muted">Click a branch to select a clade. Click empty space to clear.</p>
             </section>
           </div>
+
+          <StructurePanel virusId={virusId} nodes={data.nodes} selectedNode={selectedNode} />
 
           <section className="panel stats">
             <div>

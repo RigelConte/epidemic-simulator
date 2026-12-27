@@ -22,7 +22,22 @@ button.link { flex: none; border: none; background: none; padding: 0; color: var
 button.link.active { color: #f59e0b; font-weight: 600; }
 button.link:hover:not(:disabled) { background: none; text-decoration: underline; }
 .credits { font-size: 0.8rem; }
+.structure-layout { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; align-items: start; }
+.structure-wrap { position: relative; }
+.structure-canvas { position: relative; width: 100%; height: 480px; border-radius: 8px; background: #0b1220; overflow: hidden; }
+.structure-overlay {
+  position: absolute; inset: 0 0 auto 0; height: 480px; display: flex; align-items: center; justify-content: center;
+  background: rgba(11, 18, 32, 0.7); color: var(--muted); border-radius: 8px; pointer-events: none;
+}
+.structure-overlay.error { color: #f43f5e; }
+.structure-controls { position: absolute; top: 8px; right: 8px; display: flex; gap: 6px; z-index: 5; }
+.structure-controls button { padding: 4px 10px; font-size: 0.8rem; }
+.structure-info h3 { margin: 14px 0 6px; font-size: 0.9rem; }
+.pdb-link { font-size: 0.8rem; font-weight: 400; color: var(--accent); margin-left: 6px; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; }
+.chips li { background: #1e293b; border: 1px solid #334155; border-radius: 999px; padding: 2px 8px; font-size: 0.75rem; font-family: ui-monospace, monospace; }
+.chips li.more { color: var(--muted); border-style: dashed; }
 @media (max-width: 1000px) {
   .explorer-grid, .stats { grid-template-columns: 1fr; }
+  .structure-layout { grid-template-columns: 1fr; }
 }
-

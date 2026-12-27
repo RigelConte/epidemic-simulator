@@ -3,7 +3,7 @@ export interface RawNode {
   name?: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   node_attrs?: Record<string, any>;
-  branch_attrs?: { mutations?: { nuc?: string[] } };
+  branch_attrs?: { mutations?: Record<string, string[]> };
   children?: RawNode[];
 }
 
@@ -40,6 +40,8 @@ export interface TreeNode {
   attrs: Record<string, string>;
   /** Number of nucleotide mutations on the branch leading to this node. */
   mutations: number;
+  /** Amino-acid substitutions on the branch leading to this node, keyed by gene (e.g. "E": ["V120I"]). */
+  aa: Record<string, string[]>;
   tipCount: number;
 }
 
